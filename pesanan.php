@@ -12,5 +12,5 @@ foreach ($data as $o): ?>
 <li><?= e($d['nama']) ?> × <?= $d['jumlah'] ?> (<?= rp($d['harga_satuan']) ?>)</li><?php endforeach ?></ul>
 <p class="harga">Total <?= rp($o['total_harga']) ?></p>
 <p>Pembayaran: <?= $o['metode_bayar'] === 'cod' ? 'COD' : 'Transfer' ?></p>
-<?php if ($o['status'] === 'menunggu_pembayaran'): ?><a class="tombol" href="https://wa.me/6285649291861?text=<?= rawurlencode('Konfirmasi transfer pesanan #' . $o['id_pesanan']) ?>">Konfirmasi via WhatsApp</a><?php endif ?></section>
+<?php if ($o['status'] === 'menunggu_pembayaran'): ?><a class="tombol" href="https://wa.me/6285746783879?text=<?= rawurlencode('Konfirmasi transfer pesanan #' . $o['id_pesanan']) ?>">Konfirmasi via WhatsApp</a><?php endif ?></section>
 <?php endforeach; kaki();
