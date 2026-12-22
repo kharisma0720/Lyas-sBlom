@@ -1,9 +1,9 @@
 <?php
 session_start();
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-$db = new mysqli('localhost', 'root', '', 'LyasBloom'); // sesuaikan jika MySQL Anda pakai password
+$db = new mysqli('localhost', 'root', '', 'LyasBloom');
 $db->set_charset('utf8mb4');
-// Tambah kolom metode bayar otomatis pada database lama
+
 if (!$db->query("SHOW COLUMNS FROM pesanan LIKE 'metode_bayar'")->num_rows)
     $db->query("ALTER TABLE pesanan ADD metode_bayar ENUM('transfer','cod') NOT NULL DEFAULT 'transfer'");
 
@@ -55,4 +55,4 @@ function kepala($judul) { ?>
 </nav></header><main>
 <?php if (!empty($_SESSION['pesan'])): ?><p class="pesan"><?= e($_SESSION['pesan']) ?></p><?php unset($_SESSION['pesan']); endif;
 }
-function kaki() { echo '</main><footer>Lyas Bloom, buket untuk setiap momen. WhatsApp <a href="https://wa.me/6285649291861">0856-4929-1861</a></footer></body></html>'; }
+function kaki() { echo '</main><footer>Lyas Bloom, buket untuk setiap momen. WhatsApp <a href="https://wa.me/6285746783879">0857-4678-3879</a></footer></body></html>'; }
