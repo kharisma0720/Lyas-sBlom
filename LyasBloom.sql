@@ -1,14 +1,8 @@
-CREATE DATABASE IF NOT EXISTS LyasBloom
+CREATE LyasBloom
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
 USE LyasBloom;
-
-DROP TABLE IF EXISTS detail_pesanan;
-DROP TABLE IF EXISTS pesanan;
-DROP TABLE IF EXISTS produk;
-DROP TABLE IF EXISTS kategori;
-DROP TABLE IF EXISTS pengguna;
 
 CREATE TABLE pengguna (
   id_pengguna       INT AUTO_INCREMENT PRIMARY KEY,
@@ -83,27 +77,6 @@ CREATE TABLE detail_pesanan (
 
 CREATE INDEX idx_pesanan_pengguna ON pesanan(id_pengguna);
 CREATE INDEX idx_pesanan_status ON pesanan(status);
-
--- =====================================================
--- DATA AWAL
--- =====================================================
-
--- Akun contoh (kata sandi disimpan dalam bentuk hash, bukan teks asli):
---   admin@lyasbloom.com  -> Admin123!
---   sari@example.com     -> Pelanggan123!
---   budi@example.com     -> Pelanggan123!
--- Ganti kata sandi admin sebelum aplikasi digunakan sungguhan.
-INSERT INTO pengguna
-  (nama_lengkap, email, kata_sandi_hash, telepon, peran) VALUES
-('Admin Lyas Bloom', 'admin@lyasbloom.com',
- 'pbkdf2:sha256:1000000$LQfTwqfFcogtlDlE$eced33fcac4faa45efa7ec346a04560d1b653e08f25b6c7b00268479d05c78b0',
- '085649291861', 'admin'),
-('Kharisma', 'Kharisma@gmail.com',
- 'pbkdf2:sha256:1000000$9adZjyNdUbBFh5X6$7b016501db9bd525747906ff030c192c23571f5e80ed72d58c93b23deaa3a701',
- '081234567801', 'pelanggan'),
-('Aglia', 'Aglia@gmail.com',
- 'pbkdf2:sha256:1000000$9adZjyNdUbBFh5X6$7b016501db9bd525747906ff030c192c23571f5e80ed72d58c93b23deaa3a701',
- '081234567802', 'pelanggan');
 
 INSERT INTO kategori (nama, deskripsi) VALUES
 ('Buket Mawar',       'Buket bunga mawar segar untuk berbagai momen'),
